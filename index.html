@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Test · La evolución de un producto · Tecnología 4.º ESO</title>
+<style>
+:root{ --ink:#111; --muted:#4D5A54; --accent:#10B981; --accent-ink:#065F46; --line:#CFE8DD; --soft:#F0FDF9; --bg:#E9EFEC; --mal:#B91C1C; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; font-size:17px; line-height:1.45; }
+body.grande{ font-size:22px; }
+header{ background:#fff; border-bottom:2px solid var(--accent); padding:10px 16px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+header h1{ font-size:1em; margin:0; flex:1; min-width:180px; }
+header h1 small{ display:block; font-size:.68em; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); font-weight:600; }
+.ajustes{ display:flex; gap:6px; }
+.ajustes button{ border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 11px; font:inherit; font-size:.8em; font-weight:600; color:var(--accent-ink); cursor:pointer; }
+.ajustes button.on{ background:var(--accent-ink); color:#fff; border-color:var(--accent-ink); }
+main{ max-width:760px; margin:0 auto; padding:16px; }
+.card{ background:#fff; border-radius:12px; padding:18px; margin:0 0 14px; box-shadow:0 1px 4px #0001; }
+h2{ font-size:1.2em; margin:0 0 8px; color:var(--accent-ink); }
+p{ margin:8px 0; }
+.muted{ color:var(--muted); font-size:.9em; }
+label.campo{ display:block; margin:12px 0 4px; font-weight:600; }
+input[type=text], input[type=number]{ width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--line); border-radius:8px; }
+input:focus{ outline:3px solid #10B98155; border-color:var(--accent); }
+button.b{ border:0; background:var(--accent-ink); color:#fff; font:inherit; font-weight:600; border-radius:10px; padding:12px 18px; cursor:pointer; }
+button.b.sec{ background:#fff; color:var(--accent-ink); border:1.5px solid var(--accent-ink); }
+button.b:disabled{ opacity:.45; cursor:default; }
+.fila{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+.fila .esp{ flex:1; }
+.error{ color:var(--mal); font-weight:600; min-height:1.2em; }
+.clases{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.clases button{ border:2px solid var(--line); background:#fff; border-radius:10px; padding:14px 8px; font:inherit; font-size:1.15em; font-weight:700; color:var(--accent-ink); cursor:pointer; }
+.clases button.on{ background:var(--accent-ink); border-color:var(--accent-ink); color:#fff; }
+.ayuda{ display:block; font-size:.85em; color:var(--muted); margin:2px 0 4px; }
+#iInicio{ font-family:"Cascadia Code",Consolas,ui-monospace,monospace; font-size:1.3em; letter-spacing:.15em; text-transform:uppercase; max-width:9em; }
+.barra{ height:8px; background:var(--line); border-radius:99px; overflow:hidden; margin:4px 0 12px; }
+.barra i{ display:block; height:100%; background:var(--accent); width:0; transition:width .2s; }
+.num{ font-size:.85em; color:var(--muted); font-weight:600; }
+.enunciado{ font-size:1.12em; font-weight:600; margin:8px 0 14px; }
+.ops{ display:grid; gap:10px; }
+.op{ display:flex; gap:12px; align-items:flex-start; text-align:left; width:100%; border:2px solid var(--line); background:#fff; border-radius:10px; padding:12px 14px; font:inherit; cursor:pointer; color:inherit; }
+.op:hover{ border-color:var(--accent); }
+.op .l{ flex:0 0 auto; width:1.8em; height:1.8em; border-radius:50%; border:2px solid var(--accent-ink); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent-ink); }
+.op.on{ border-color:var(--accent-ink); background:var(--soft); }
+.op.on .l{ background:var(--accent-ink); color:#fff; }
+.puntos{ display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+.puntos button{ width:2.2em; height:2.2em; border-radius:8px; border:1.5px solid var(--line); background:#fff; font:inherit; font-size:.8em; font-weight:600; cursor:pointer; color:var(--muted); }
+.puntos button.hecha{ background:var(--accent); border-color:var(--accent); color:#fff; }
+.puntos button.aqui{ outline:3px solid var(--accent-ink); outline-offset:1px; }
+.codigo{ font-family:"Cascadia Code",Consolas,ui-monospace,monospace; font-size:1.45em; font-weight:700; letter-spacing:.04em; text-align:center; background:var(--soft); border:2px dashed var(--accent); border-radius:12px; padding:16px 8px; margin:12px 0; user-select:all; }
+.codigo span{ display:inline-block; white-space:nowrap; }
+.aviso{ background:#FEF9C3; border-left:4px solid #CA8A04; padding:10px 12px; border-radius:6px; }
+.copiado{ background:var(--soft); border-left:4px solid var(--accent); padding:10px 12px; border-radius:6px; }
+footer{ text-align:center; font-size:.75em; color:var(--muted); padding:8px 16px 24px; }
+[hidden]{ display:none !important; }
+dialog{ border:0; border-radius:12px; padding:20px; max-width:440px; box-shadow:0 10px 40px #0004; font:inherit; }
+dialog::backdrop{ background:#0006; }
+</style>
+</head>
+<body>
+<header>
+  <h1><small data-t="materia"></small><span data-t="titulo"></span></h1>
+  <div class="ajustes">
+    <button id="bEs" type="button">ES</button><button id="bEn" type="button">EN</button><button id="bRu" type="button" lang="ru">RU</button>
+    <button id="bGrande" type="button" title="Letra grande">A+</button>
+  </div>
+</header>
+
+<main>
+<!-- 1 · INICIO -->
+<section id="vInicio" hidden>
+  <div class="card">
+    <h2 data-t="inicioT"></h2>
+    <p data-t="inicio1"></p>
+    <p data-t="inicio2"></p>
+    <p class="muted" data-t="inicio3"></p>
+    <span class="campo" style="display:block;margin:12px 0 6px;font-weight:600" data-t="clase"></span>
+    <div class="clases" id="iClase"><button type="button" data-c="0">4.º D</button><button type="button" data-c="1">4.º E</button></div>
+    <label class="campo" for="iNombre" data-t="nombre"></label>
+    <span class="ayuda" data-t="ejemplo"></span>
+    <input type="text" id="iNombre" autocomplete="off" maxlength="60" placeholder="Lucía P.G.">
+    <label class="campo" for="iInicio" data-t="inicioCod"></label>
+    <span class="ayuda" data-t="inicioAyuda"></span>
+    <input type="text" id="iInicio" autocomplete="off" spellcheck="false" maxlength="7" placeholder="·····">
+    <p class="error" id="eInicio"></p>
+    <div class="fila"><span class="esp"></span><button class="b" id="bEmpezar" type="button" data-t="empezar"></button></div>
+  </div>
+</section>
+
+<!-- 2 · PREGUNTA -->
+<section id="vPregunta" hidden>
+  <div class="card">
+    <div class="fila" style="margin-top:0"><span class="num" id="qNum"></span><span class="esp"></span>
+      <button class="b sec" id="bLeer" type="button" style="padding:6px 12px" data-t="leer"></button></div>
+    <div class="barra"><i id="qBarra"></i></div>
+    <p class="enunciado" id="qTexto"></p>
+    <div class="ops" id="qOps"></div>
+    <div class="fila">
+      <button class="b sec" id="bAnt" type="button" data-t="anterior"></button>
+      <span class="esp"></span>
+      <button class="b" id="bSig" type="button"></button>
+    </div>
+    <div class="puntos" id="qPuntos"></div>
+  </div>
+</section>
+
+<!-- 3 · REVISIÓN -->
+<section id="vRevision" hidden>
+  <div class="card">
+    <h2 data-t="revisarT"></h2>
+    <p id="rResumen"></p>
+    <div class="puntos" id="rPuntos"></div>
+    <p class="muted" data-t="revisar2"></p>
+    <div class="fila">
+      <button class="b sec" id="bVolver" type="button" data-t="volver"></button>
+      <span class="esp"></span>
+      <button class="b" id="bEntregar" type="button" data-t="entregar"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CÓDIGO -->
+<section id="vFinal" hidden>
+  <div class="card">
+    <h2 data-t="finalT"></h2>
+    <p id="fQuien"></p>
+    <div class="codigo" id="fCodigo"></div>
+    <div class="fila" style="justify-content:center;margin-top:0">
+      <button class="b" id="bCopiar" type="button" data-t="copiar"></button>
+    </div>
+    <p class="copiado" id="fCopiado" hidden data-t="copiado"></p>
+    <p class="aviso" data-t="final1"></p>
+    <p class="muted" data-t="final2"></p>
+  </div>
+  <p style="text-align:center"><button class="b sec" id="bOtro" type="button" style="font-size:.8em" data-t="otro"></button></p>
+</section>
+</main>
+
+<dialog id="dlg"><p id="dlgTexto"></p><div class="fila"><span class="esp"></span>
+  <button class="b sec" id="dlgNo" type="button" data-t="cancelar"></button><button class="b" id="dlgSi" type="button"></button></div></dialog>
+
+<footer>© MMSTecno · Todos los derechos reservados · Uso exclusivo del alumnado del centro</footer>
+
+<script>
+/* Núcleo común del test online de la SdA-2: sorteo de preguntas, código de entrega y código de inicio.
+   Lo incrustan, idéntico, el test del alumno (generar-test-online.py) y la app del docente
+   (generar-evaluacion.py). Si se cambia aquí, hay que regenerar LOS DOS.
+
+   Código de entrega: 140 bits → 28 caracteres en base 32 de Crockford, en cuatro grupos de 7.
+     versión (4) · clase (1: 0 = 4.º D, 1 = 4.º E) · huella del nombre (16) · código de inicio (20)
+     · semilla (16) · día del año (9) · minuto del día (11)
+     · 20 respuestas en base 5 (47; 0–3 = opción en el orden guardado, 4 = en blanco) · control (16).
+   La carga va enmascarada para que dos códigos parecidos no se parezcan. Detecta errores al copiar;
+   NO es seguridad criptográfica.
+
+   Código de inicio: 5 caracteres; los 4 primeros son 20 bits al azar y el quinto, de control. El test
+   solo comprueba que esté bien formado; si es de verdad, lo comprueba la app del docente, que es la
+   que los genera. El test no lleva ningún secreto. */
+var NUCLEO = (function(){
+  "use strict";
+  var N = 20, ALF = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", CARGA = 124, LARGO = 28;
+  var B = function(x){ return BigInt(x); };
+
+  function prng(a){            // mulberry32: mismo resultado en todos los navegadores
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function baraja(v, rnd){
+    for (var i = v.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)), x = v[i]; v[i] = v[j]; v[j] = x; }
+    return v;
+  }
+  /* banco: [{g:grupo 0..4, ...}] · reparto: [[grupo, cuántas], ...] · semilla: 0..65535
+     → [{i: índice en el banco, p: [orden en pantalla → índice de opción guardada]}] × 20 */
+  function sorteo(banco, reparto, semilla){
+    var rnd = prng((semilla * 40503) ^ 0x5DA02), sel = [];
+    reparto.forEach(function(r){
+      var cand = [];
+      banco.forEach(function(q, i){ if (q.g === r[0]) cand.push(i); });
+      baraja(cand, rnd).slice(0, r[1]).forEach(function(i){ sel.push(i); });
+    });
+    baraja(sel, rnd);
+    return sel.map(function(i){ return {i: i, p: baraja([0, 1, 2, 3], rnd)}; });
+  }
+
+  function fnv(s){ var h = 0x811c9dc5; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function limpia(s){
+    return String(s).toUpperCase().replace(/[\s\-_.·]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  }
+
+  // ---- nombre: «Lucía P. G.» y «lucia p.g.» → LUCIAPG
+  function normalizaNombre(t){
+    return String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+  }
+  function huella(t){ return fnv("nombre|" + normalizaNombre(t)) & 0xFFFF; }
+
+  // ---- código de inicio
+  function controlInicio(v){ return fnv("inicio|" + v) & 31; }
+  function valorAInicio(v){
+    var s = ""; for (var k = 3; k >= 0; k--) s += ALF[(v >> (5 * k)) & 31];
+    return s + ALF[controlInicio(v)];
+  }
+  function inicioAValor(c){      // → número de 20 bits, o null si está mal formado
+    c = limpia(c);
+    if (c.length !== 5) return null;
+    var v = 0;
+    for (var k = 0; k < 4; k++){ var d = ALF.indexOf(c[k]); if (d < 0) return null; v = v * 32 + d; }
+    return ALF.indexOf(c[4]) === controlInicio(v) ? v : null;
+  }
+  function nuevoCodigoInicio(){
+    var v; try{ v = crypto.getRandomValues(new Uint32Array(1))[0] & 0xFFFFF; }catch(e){ v = Math.floor(Math.random() * 0x100000); }
+    return valorAInicio(v);
+  }
+
+  // ---- código de entrega
+  function mascara(ck){
+    var rnd = prng(ck * 7919 + 12345), m = B(0);
+    for (var k = 0; k < 4; k++) m = (m << B(32)) | B(Math.floor(rnd() * 4294967296));
+    return m & ((B(1) << B(CARGA)) - B(1));
+  }
+  function control(p){ return fnv("sda02|" + p.toString(16)) & 0xFFFF; }
+
+  /* o = {v, clase:0|1, huella, inicio (20 bits), semilla, dia, min, r:[20 × 0..4]} */
+  function codificar(o){
+    var x = B(0);
+    for (var i = N - 1; i >= 0; i--) x = x * B(5) + B(o.r[i]);
+    var p = (B(o.v) << B(120)) | (B(o.clase) << B(119)) | (B(o.huella) << B(103)) | (B(o.inicio) << B(83)) |
+            (B(o.semilla) << B(67)) | (B(o.dia) << B(58)) | (B(o.min) << B(47)) | x;
+    var ck = control(p), t = ((p ^ mascara(ck)) << B(16)) | B(ck), s = "";
+    for (var k = 0; k < LARGO; k++){ s = ALF[Number(t & B(31))] + s; t >>= B(5); }
+    return s.match(/.{7}/g).join("-");
+  }
+  /* → {ok:true, v, clase, huella, inicio, semilla, dia, min, r} o {ok:false, error} */
+  function descodificar(s){
+    var c = limpia(s);
+    if (c.length !== LARGO) return {ok: false, error: "Tiene " + c.length + " caracteres y deben ser " + LARGO};
+    var t = B(0);
+    for (var k = 0; k < LARGO; k++){
+      var d = ALF.indexOf(c[k]);
+      if (d < 0) return {ok: false, error: "Lleva un carácter que no existe en los códigos: «" + c[k] + "»"};
+      t = (t << B(5)) | B(d);
+    }
+    var ck = Number(t & B(0xFFFF)), p = (t >> B(16)) ^ mascara(ck);
+    if (p >> B(CARGA) !== B(0) || control(p) !== ck) return {ok: false, error: "No es un código válido (¿mal copiado?)"};
+    var o = {ok: true, v: Number(p >> B(120)), clase: Number((p >> B(119)) & B(1)), huella: Number((p >> B(103)) & B(0xFFFF)),
+             inicio: Number((p >> B(83)) & B(0xFFFFF)), semilla: Number((p >> B(67)) & B(0xFFFF)),
+             dia: Number((p >> B(58)) & B(511)), min: Number((p >> B(47)) & B(2047)), r: []};
+    var x = p & ((B(1) << B(47)) - B(1));
+    for (var i = 0; i < N; i++){ o.r.push(Number(x % B(5))); x = x / B(5); }
+    if (x !== B(0) || o.min > 1439 || o.dia < 1 || o.dia > 366)
+      return {ok: false, error: "No es un código válido (¿mal copiado?)"};
+    return o;
+  }
+  function diaDelAnyo(d){ return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 86400000); }
+
+  return {N: N, LARGO: LARGO, prng: prng, sorteo: sorteo, codificar: codificar, descodificar: descodificar, limpia: limpia,
+          diaDelAnyo: diaDelAnyo, normalizaNombre: normalizaNombre, huella: huella,
+          nuevoCodigoInicio: nuevoCodigoInicio, inicioAValor: inicioAValor, valorAInicio: valorAInicio};
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+var VERSION = 2, BANCO = [{"g": 0, "es": {"q": "Hace un siglo, en España solo las casas con dinero tenían lavadora; hoy la tiene casi todo el mundo. ¿Qué dice esto de su demanda?", "o": ["La necesidad de lavar la ropa apareció cuando se inventó la lavadora.", "Como hoy la tiene casi todo el mundo, ya no tiene sentido estudiar su demanda.", "La lavadora es un producto que crea una necesidad que antes nadie tenía.", "Cambió quién podía tenerla: pasó de ser un lujo de unos pocos a estar en casi todos los hogares."]}, "en": {"q": "A century ago, only well-off homes in Spain had a washing machine; today almost everyone has one. What does this tell us about its demand?", "o": ["The need to wash clothes appeared when the washing machine was invented.", "Since almost everyone has one today, there is no point in studying its demand.", "The washing machine is a product that creates a need nobody had before.", "Who could have it changed: it went from being a luxury for a few to being in almost every home."]}, "ru": {"q": "Сто лет назад в Испании стиральная машина была только в богатых домах, а сегодня она есть почти у всех. Что это говорит о её спросе?", "o": ["Потребность стирать одежду появилась, когда изобрели стиральную машину.", "Раз сегодня она есть почти у всех, изучать её спрос уже нет смысла.", "Стиральная машина — это продукт, который создаёт потребность, которой раньше ни у кого не было.", "Изменилось то, кто мог её иметь: из роскоши для немногих она стала вещью почти в каждом доме."]}}, {"g": 0, "es": {"q": "Sale a la venta un cepillo de dientes con app que puntúa cómo te cepillas. Casi nadie lo echaba de menos hasta que empezó a verlo anunciado. ¿Qué conclusión sobre su demanda es la más razonable?", "o": ["No se puede decir nada de su demanda hasta saber de qué material está hecho.", "El deseo de tenerlo viene sobre todo de quien lo vende, no de una necesidad que la gente ya tuviera.", "Es una necesidad básica, porque sin él no nos podríamos lavar los dientes.", "Su demanda es enorme porque lleva una app, y todo lo que lleva app se necesita."]}, "en": {"q": "A toothbrush with an app that scores how you brush goes on sale. Hardly anyone missed it until they started seeing it advertised. What is the most reasonable conclusion about its demand?", "o": ["Nothing can be said about its demand until we know what material it is made of.", "The wish to have it comes mainly from the people who sell it, not from a need people already had.", "It is a basic need, because without it we could not brush our teeth.", "Its demand is huge because it has an app, and everything with an app is needed."]}, "ru": {"q": "В продаже появилась зубная щётка с приложением, которое оценивает, как ты чистишь зубы. Почти никому её не хватало, пока люди не увидели рекламу. Какой вывод о её спросе самый разумный?", "o": ["О её спросе ничего нельзя сказать, пока не известно, из какого материала она сделана.", "Желание её иметь создаёт в основном тот, кто её продаёт, а не потребность, которая уже была у людей.", "Это базовая потребность, потому что без неё мы не смогли бы чистить зубы.", "Спрос на неё огромный, потому что у неё есть приложение, а всё с приложением нужно."]}}, {"g": 0, "es": {"q": "Hoy se venden muchas menos cámaras de fotos compactas que hace veinte años. ¿Qué explicación es la más razonable?", "o": ["La gente ya no quiere hacer fotos, porque ahora prefiere grabar vídeos.", "Las cámaras compactas nunca tuvieron demanda, ni siquiera cuando eran nuevas.", "La necesidad de hacer fotos sigue, pero ahora la cubre otro producto: el móvil.", "Las cámaras compactas se fabricaron para durar poco a propósito y ya no funcionan."]}, "en": {"q": "Far fewer compact cameras are sold today than twenty years ago. Which explanation is the most reasonable?", "o": ["People no longer want to take photos, because they now prefer recording videos.", "Compact cameras never had any demand, not even when they were new.", "The need to take photos is still there, but another product meets it now: the mobile phone.", "Compact cameras were made to last a short time on purpose and no longer work."]}, "ru": {"q": "Сегодня компактных фотоаппаратов продают гораздо меньше, чем двадцать лет назад. Какое объяснение самое разумное?", "o": ["Люди больше не хотят фотографировать, потому что теперь предпочитают снимать видео.", "На компактные фотоаппараты никогда не было спроса, даже когда они были новыми.", "Потребность фотографировать осталась, но теперь её удовлетворяет другой продукт — мобильный телефон.", "Компактные фотоаппараты специально делали недолговечными, и они больше не работают."]}}, {"g": 1, "es": {"q": "El modelo nuevo de una bicicleta tiene el mismo cuadro, las mismas ruedas y los mismos cambios que el del año pasado. Solo cambian el color y el dibujo. ¿Qué tipo de cambio es?", "o": ["Una mejora funcional.", "Un invento.", "Un cambio estético.", "Una mejora de proceso."]}, "en": {"q": "The new model of a bicycle has the same frame, the same wheels and the same gears as last year's. Only the colour and the design on it change. What type of change is this?", "o": ["A functional improvement.", "An invention.", "An aesthetic change.", "A process improvement."]}, "ru": {"q": "У новой модели велосипеда та же рама, те же колёса и те же переключатели, что и у прошлогодней. Меняются только цвет и рисунок. Какой это тип изменения?", "o": ["Функциональное улучшение.", "Изобретение.", "Эстетическое изменение.", "Улучшение процесса."]}}, {"g": 1, "es": {"q": "Una fábrica de mochilas compra una máquina que corta la tela desperdiciando mucho menos y en la mitad de tiempo. La mochila que sale es exactamente igual que antes. ¿Qué tipo de cambio es?", "o": ["Obsolescencia percibida.", "Una mejora de proceso.", "Una mejora funcional.", "Un cambio estético."]}, "en": {"q": "A backpack factory buys a machine that cuts the fabric wasting much less and in half the time. The backpack that comes out is exactly the same as before. What type of change is this?", "o": ["Perceived obsolescence.", "A process improvement.", "A functional improvement.", "An aesthetic change."]}, "ru": {"q": "Фабрика рюкзаков покупает станок, который режет ткань с гораздо меньшими отходами и вдвое быстрее. Рюкзак получается точно такой же, как раньше. Какой это тип изменения?", "o": ["Воспринимаемое устаревание.", "Улучшение процесса.", "Функциональное улучшение.", "Эстетическое изменение."]}}, {"g": 1, "es": {"q": "El velcro ya existía y las zapatillas también. Al ponerles velcro, los niños pequeños y las personas con poca habilidad en las manos pudieron calzarse solos. ¿Qué fue esto?", "o": ["Un invento: nadie había fabricado antes una zapatilla que se cerrara sin cordones.", "Una innovación: combinar dos cosas que ya existían para que más gente las use.", "Obsolescencia funcional: los cordones dejaron de servir y hubo que cambiarlos.", "Un cambio estético: la zapatilla hace lo mismo y solo cambia su aspecto."]}, "en": {"q": "Velcro already existed, and so did trainers. By putting Velcro on trainers, young children and people with little dexterity in their hands could put their shoes on by themselves. What was this?", "o": ["An invention: nobody had ever made a trainer that fastened without laces before.", "An innovation: combining two things that already existed so that more people can use them.", "Functional obsolescence: shoelaces stopped being useful and had to be replaced.", "An aesthetic change: the trainer does the same thing and only its look changes."]}, "ru": {"q": "Липучка уже существовала, кроссовки тоже. Когда на кроссовки поставили липучку, маленькие дети и люди, у которых плохо слушаются руки, смогли обуваться сами. Что это было?", "o": ["Изобретение: раньше никто не делал кроссовки, которые застёгиваются без шнурков.", "Инновация: соединить две уже существовавшие вещи, чтобы ими могло пользоваться больше людей.", "Функциональное устаревание: шнурки перестали подходить, и их пришлось заменить.", "Эстетическое изменение: кроссовок делает то же самое, меняется только его вид."]}}, {"g": 1, "es": {"q": "Muchas familias han pasado del libro de recetas en papel a consultar las recetas en el móvil. ¿Cuál de estas frases describe algo que SE PERDIÓ con el cambio?", "o": ["Las recetas ya no ocupan sitio en la cocina ni se manchan al cocinar.", "Sin batería o sin conexión ya no se puede consultar la receta.", "Ahora se encuentran muchas más recetas, y de cocinas de todo el mundo.", "Se puede buscar una receta en segundos escribiendo un ingrediente."]}, "en": {"q": "Many families have gone from a paper recipe book to looking up recipes on their phone. Which of these sentences describes something that was LOST with the change?", "o": ["Recipes no longer take up space in the kitchen or get stained while you cook.", "Without battery or a connection you can no longer look up the recipe.", "Now you can find many more recipes, from cuisines all over the world.", "You can search for a recipe in seconds by typing an ingredient."]}, "ru": {"q": "Многие семьи перешли от бумажной кулинарной книги к рецептам в телефоне. Какая из этих фраз описывает то, что при этом ПОТЕРЯЛОСЬ?", "o": ["Рецепты больше не занимают место на кухне и не пачкаются во время готовки.", "Без заряда или без интернета рецепт уже не посмотреть.", "Теперь можно найти гораздо больше рецептов, из кухонь всего мира.", "Рецепт можно найти за секунды, написав название продукта."]}}, {"g": 2, "es": {"q": "Unos auriculares inalámbricos suenan perfectamente, pero su batería ya solo dura veinte minutos y no se puede cambiar porque va pegada. ¿Qué tipo de obsolescencia es?", "o": ["Funcional.", "Técnica.", "Percibida.", "No es obsolescencia: siguen funcionando."]}, "en": {"q": "Some wireless earphones sound perfect, but their battery now only lasts twenty minutes and cannot be replaced because it is glued in. What type of obsolescence is this?", "o": ["Functional.", "Technical.", "Perceived.", "It is not obsolescence: they still work."]}, "ru": {"q": "Беспроводные наушники звучат отлично, но их аккумулятор держит всего двадцать минут, и заменить его нельзя, потому что он приклеен. Какой это тип устаревания?", "o": ["Функциональное.", "Техническое.", "Воспринимаемое.", "Это не устаревание: они всё ещё работают."]}}, {"g": 2, "es": {"q": "Una tableta funciona perfectamente, pero las aplicaciones que pide el instituto ya no se pueden instalar en ella porque su sistema dejó de actualizarse. ¿Qué tipo de obsolescencia es?", "o": ["Estética.", "Técnica.", "Funcional.", "Percibida."]}, "en": {"q": "A tablet works perfectly, but the apps the school asks for can no longer be installed on it because its system stopped being updated. What type of obsolescence is this?", "o": ["Aesthetic.", "Technical.", "Functional.", "Perceived."]}, "ru": {"q": "Планшет работает отлично, но приложения, которые требует школа, на него уже не устанавливаются, потому что его система перестала обновляться. Какой это тип устаревания?", "o": ["Эстетическое.", "Техническое.", "Функциональное.", "Воспринимаемое."]}}, {"g": 2, "es": {"q": "Mucha gente cree que su lavadora se estropeó pronto «a propósito». ¿Qué haría falta para poder hablar de obsolescencia PROGRAMADA?", "o": ["Que mucha gente lo sospeche y lo cuente en internet con su experiencia.", "Que el fabricante haya sacado un modelo nuevo poco después de comprarla.", "Que se haya roto antes de cinco años, porque una lavadora debe durar más.", "Demostrar que el fabricante la hizo durar poco a propósito, pudiendo durar más."]}, "en": {"q": "Many people think their washing machine broke down early «on purpose». What would be needed to be able to talk about PLANNED obsolescence?", "o": ["That a lot of people suspect it and share their experience online.", "That the manufacturer brought out a new model shortly after it was bought.", "That it broke down before five years, because a washing machine should last longer.", "Proving that the manufacturer made it last a short time on purpose, when it could have lasted longer."]}, "ru": {"q": "Многие думают, что их стиральная машина сломалась рано «нарочно». Что нужно, чтобы говорить о ЗАПЛАНИРОВАННОМ устаревании?", "o": ["Чтобы многие это подозревали и рассказывали о своём опыте в интернете.", "Чтобы производитель выпустил новую модель вскоре после покупки.", "Чтобы она сломалась раньше чем через пять лет, ведь стиральная машина должна служить дольше.", "Доказать, что производитель специально сделал её недолговечной, хотя она могла служить дольше."]}}, {"g": 2, "es": {"q": "La tostadora A va atornillada y se venden sus piezas de recambio. La tostadora B es una sola pieza de plástico y metal pegados. ¿Cuál tiene mejor fin de vida?", "o": ["La B, porque al ser de una sola pieza es más fácil de reciclar entera.", "Las dos igual: el fin de vida depende solo del contenedor donde la eches.", "La A, porque se puede reparar y, al final, separar sus materiales para reciclarlos.", "La B, porque es más barata y, cuando se rompe, se puede comprar otra igual."]}, "en": {"q": "Toaster A is screwed together and its spare parts are sold. Toaster B is a single piece of plastic and metal glued together. Which one has a better end of life?", "o": ["B, because being a single piece makes it easier to recycle as a whole.", "Both the same: end of life only depends on the bin you throw it in.", "A, because it can be repaired and, in the end, its materials can be separated for recycling.", "B, because it is cheaper and, when it breaks, you can buy an identical one."]}, "ru": {"q": "Тостер А собран на винтах, и к нему продаются запчасти. Тостер Б — одна деталь из склеенных пластика и металла. У какого лучше конец жизненного цикла?", "o": ["У Б: раз он из одной детали, его легче переработать целиком.", "У обоих одинаково: конец жизненного цикла зависит только от контейнера, в который его выбросят.", "У А: его можно отремонтировать, а в конце разделить материалы для переработки.", "У Б: он дешевле, и когда сломается, можно купить такой же."]}}, {"g": 3, "es": {"q": "Un cargador de móvil se fabrica en otro continente y viaja en barco y en camión hasta la tienda. ¿En qué fase de su ciclo de vida está ese viaje?", "o": ["Fin de vida.", "Uso.", "Distribución.", "Extracción de materias primas."]}, "en": {"q": "A phone charger is made on another continent and travels by ship and lorry to the shop. Which stage of its life cycle is that journey?", "o": ["End of life.", "Use.", "Distribution.", "Extraction of raw materials."]}, "ru": {"q": "Зарядное устройство для телефона производят на другом континенте, и оно едет на корабле и грузовике до магазина. На каком этапе жизненного цикла находится эта поездка?", "o": ["Конец жизненного цикла.", "Использование.", "Распределение (доставка).", "Добыча сырья."]}}, {"g": 3, "es": {"q": "Quieres saber qué contamina menos para hacer la compra: una bolsa de tela que se usa cientos de veces o bolsas de plástico fino de un solo uso. ¿Cómo se comparan bien?", "o": ["Comparando una bolsa de tela con una bolsa de plástico, que es lo que se compra.", "No se pueden comparar, porque están hechas de materiales completamente distintos.", "Comparando solo cuánto pesa cada bolsa, porque el peso indica cuánto material lleva.", "Comparando lo que cuesta cubrir el mismo servicio (un año de compras) con cada opción."]}, "en": {"q": "You want to know which pollutes less for doing the shopping: a cloth bag that is used hundreds of times or thin single-use plastic bags. How do you compare them properly?", "o": ["By comparing one cloth bag with one plastic bag, because that is what you buy.", "They cannot be compared, because they are made of completely different materials.", "By comparing only how much each bag weighs, because weight shows how much material it has.", "By comparing what it costs to provide the same service (a year of shopping) with each option."]}, "ru": {"q": "Ты хочешь узнать, что меньше загрязняет при походах в магазин: тканевая сумка, которой пользуются сотни раз, или тонкие одноразовые пластиковые пакеты. Как их правильно сравнить?", "o": ["Сравнить одну тканевую сумку с одним пластиковым пакетом, ведь покупают именно их.", "Их нельзя сравнить, потому что они сделаны из совершенно разных материалов.", "Сравнить только вес каждой сумки, потому что вес показывает, сколько в ней материала.", "Сравнить, чего стоит одна и та же услуга (покупки за год) с каждым вариантом."]}}, {"g": 3, "es": {"q": "Un pueblo instala una fábrica que da mucho empleo y no contamina, pero toda depende de un mineral de la zona que se agotará en diez años. ¿Qué parte del desarrollo sostenible no cumple?", "o": ["La ambiental.", "La social.", "Las cumple todas.", "La económica."]}, "en": {"q": "A town opens a factory that creates many jobs and does not pollute, but it depends entirely on a local mineral that will run out in ten years. Which part of sustainable development does it not meet?", "o": ["The environmental part.", "The social part.", "It meets all of them.", "The economic part."]}, "ru": {"q": "В посёлке открывают фабрику, которая даёт много рабочих мест и не загрязняет, но вся она зависит от местного минерала, который закончится через десять лет. Какую часть устойчивого развития она не выполняет?", "o": ["Экологическую.", "Социальную.", "Выполняет все.", "Экономическую."]}}, {"g": 3, "es": {"q": "Dos televisores cuestan lo mismo y duran lo mismo, pero uno gasta la mitad de electricidad. ¿Por qué es un dato importante para su sostenibilidad?", "o": ["Porque se usan durante años, y en ese tiempo el gasto de la fase de uso pesa mucho.", "Porque el que gasta menos se puede reciclar y el otro va directo al vertedero.", "Porque el que gasta más electricidad suele durar más años sin estropearse.", "No es importante: lo que de verdad cuenta es cómo se fabricó cada televisor."]}, "en": {"q": "Two televisions cost the same and last the same time, but one uses half as much electricity. Why is this an important fact for their sustainability?", "o": ["Because they are used for years, and over that time the energy used in the use stage counts a lot.", "Because the one that uses less can be recycled and the other goes straight to landfill.", "Because the one that uses more electricity usually lasts more years without breaking.", "It is not important: what really counts is how each television was made."]}, "ru": {"q": "Два телевизора стоят одинаково и служат одинаково, но один потребляет вдвое меньше электричества. Почему это важно для их устойчивости?", "o": ["Потому что ими пользуются годами, и за это время расход на этапе использования очень весом.", "Потому что тот, что потребляет меньше, можно переработать, а другой идёт прямо на свалку.", "Потому что тот, что потребляет больше электричества, обычно дольше не ломается.", "Это не важно: по-настоящему важно только то, как был изготовлен каждый телевизор."]}}, {"g": 3, "es": {"q": "Un ascensor nuevo solo tiene una pantalla táctil lisa para elegir la planta, sin botones ni voz. ¿Quién tiene más dificultades para usarlo?", "o": ["Solo quien va con prisa.", "Las personas que no saben inglés.", "Nadie: las pantallas táctiles son más fáciles para todo el mundo.", "Las personas ciegas o que ven muy poco."]}, "en": {"q": "A new lift only has a smooth touch screen for choosing the floor, with no buttons and no voice. Who has the most difficulty using it?", "o": ["Only people in a hurry.", "People who do not know English.", "Nobody: touch screens are easier for everyone.", "People who are blind or have very poor sight."]}, "ru": {"q": "В новом лифте этаж можно выбрать только на гладком сенсорном экране, без кнопок и без голоса. Кому труднее всего им пользоваться?", "o": ["Только тем, кто торопится.", "Людям, которые не знают английского.", "Никому: сенсорные экраны проще для всех.", "Незрячим и слабовидящим людям."]}}, {"g": 3, "es": {"q": "Los grifos que se abren solos al acercar las manos se pensaron para personas con poca fuerza en las manos. ¿Por qué se dice que benefician a todos?", "o": ["Porque también ayudan a quien lleva las manos sucias u ocupadas, o a un niño pequeño.", "Porque son más baratos de fabricar y de instalar que un grifo normal.", "Porque gastan más agua cada vez, y así todo el mundo se lava mejor.", "Porque obligan a todo el mundo a lavarse las manos antes de salir."]}, "en": {"q": "Taps that turn on by themselves when you bring your hands close were designed for people with little strength in their hands. Why do we say they benefit everyone?", "o": ["Because they also help anyone whose hands are dirty or full, or a young child.", "Because they are cheaper to make and to install than a normal tap.", "Because they use more water each time, so everyone washes better.", "Because they force everyone to wash their hands before leaving."]}, "ru": {"q": "Краны, которые сами открываются, когда подносишь руки, придумали для людей со слабыми руками. Почему говорят, что они полезны всем?", "o": ["Потому что они помогают и тем, у кого руки грязные или заняты, и маленьким детям.", "Потому что их дешевле изготовить и установить, чем обычный кран.", "Потому что они каждый раз тратят больше воды, и все лучше моют руки.", "Потому что они заставляют всех мыть руки перед выходом."]}}, {"g": 3, "es": {"q": "Un audífono está muy bien diseñado, pero cuesta tanto que muy pocas familias pueden pagarlo. ¿Es un producto accesible?", "o": ["No del todo: el precio también deja fuera a mucha gente.", "No, porque ningún aparato electrónico puede ser accesible.", "Sí, porque es pequeño y ligero.", "Sí: si el diseño es bueno, el precio no importa."]}, "en": {"q": "A hearing aid is very well designed, but it costs so much that very few families can afford it. Is it an accessible product?", "o": ["Not completely: the price also leaves many people out.", "No, because no electronic device can be accessible.", "Yes, because it is small and light.", "Yes: if the design is good, the price does not matter."]}, "ru": {"q": "Слуховой аппарат очень хорошо спроектирован, но стоит так дорого, что его могут купить очень немногие семьи. Доступный ли это продукт?", "o": ["Не совсем: цена тоже исключает многих людей.", "Нет, потому что ни один электронный прибор не может быть доступным.", "Да, потому что он маленький и лёгкий.", "Да: если дизайн хороший, цена не важна."]}}, {"g": 4, "es": {"q": "Te piden una propuesta para mejorar unos auriculares inalámbricos actuales. ¿Cuál está mejor planteada?", "o": ["«Mejoro su duración con una batería que se cambia sin herramientas, a costa de que sean algo más grandes, y compensa porque duran años más.»", "«Que sean más sostenibles y más accesibles, porque eso es lo que se pide hoy a cualquier producto tecnológico.»", "«Los mejoro en todo: más batería, más pequeños, más baratos y más duraderos, sin ningún inconveniente, y así todo el mundo los querrá.»", "«Los haría más bonitos y de más colores, para que la gente tenga ganas de comprarlos y cambiarlos más a menudo.»"]}, "en": {"q": "You are asked for a proposal to improve some current wireless earphones. Which one is the best?", "o": ["«I improve their lifespan with a battery that can be changed without tools, at the cost of them being a bit bigger, and it is worth it because they last years longer.»", "«They should be more sustainable and more accessible, because that is what is expected of any technological product today.»", "«I improve them in every way: more battery, smaller, cheaper and longer-lasting, with no drawbacks at all, so everyone will want them.»", "«I would make them nicer-looking and in more colours, so that people want to buy them and change them more often.»"]}, "ru": {"q": "Тебя просят предложить улучшение для современных беспроводных наушников. Какое предложение сформулировано лучше всего?", "o": ["«Увеличиваю срок службы с помощью аккумулятора, который меняется без инструментов, ценой того, что они станут чуть больше, и это оправдано, потому что они прослужат на годы дольше.»", "«Пусть они будут более устойчивыми и более доступными, потому что сегодня этого требуют от любого технического продукта.»", "«Улучшаю их во всём: больше заряда, меньше размер, дешевле и долговечнее, без каких-либо недостатков, и тогда их захотят все.»", "«Я бы сделал их красивее и разных цветов, чтобы людям хотелось покупать их и чаще менять.»"]}}, {"g": 4, "es": {"q": "Quieres que el mando a distancia de una televisión sea más accesible. ¿Qué propuesta aplica mejor ese criterio?", "o": ["Hacerlo más fino y elegante, con una superficie lisa y sin bordes.", "Añadirle muchos más botones pequeños para que tenga más funciones.", "Botones más grandes, en relieve y de colores distintos, aunque el mando sea algo mayor.", "Quitar todos los botones y manejar la televisión solo con una app del móvil."]}, "en": {"q": "You want a TV remote control to be more accessible. Which proposal applies that criterion best?", "o": ["Making it thinner and more elegant, with a smooth surface and no edges.", "Adding many more small buttons so that it has more functions.", "Bigger, raised buttons in different colours, even if the remote is a bit larger.", "Removing all the buttons and controlling the TV only with a phone app."]}, "ru": {"q": "Ты хочешь, чтобы пульт от телевизора был более доступным. Какое предложение лучше применяет этот критерий?", "o": ["Сделать его тоньше и элегантнее, с гладкой поверхностью без выступов.", "Добавить гораздо больше маленьких кнопок, чтобы у него было больше функций.", "Кнопки крупнее, рельефные и разных цветов, даже если пульт станет немного больше.", "Убрать все кнопки и управлять телевизором только через приложение в телефоне."]}}, {"g": 0, "es": {"q": "Las primeras cafeteras de cápsulas eran caras y se vendían poco; hoy están en muchísimas casas. ¿Qué campo del canvas analiza este dato?", "o": ["La demanda.", "Los materiales y la energía.", "El fin de vida.", "La necesidad."]}, "en": {"q": "The first coffee-capsule machines were expensive and sold little; today they are in a great many homes. Which canvas field analyses this fact?", "o": ["Demand.", "Materials and energy.", "End of life.", "Need."]}, "ru": {"q": "Первые капсульные кофеварки были дорогими и продавались плохо; сегодня они есть в очень многих домах. Какое поле канваса анализирует этот факт?", "o": ["Спрос.", "Материалы и энергия.", "Конец жизненного цикла.", "Потребность."]}}, {"g": 0, "es": {"q": "Antes del microondas ya se calentaba la comida, en el fuego o en el horno. ¿Qué nos dice esto?", "o": ["Que antes del microondas la gente comía siempre frío.", "Que el microondas no lo necesitaba nadie.", "Que la necesidad ya existía y el microondas la cubrió de otra forma, más rápida.", "Que el microondas creó la necesidad de comer caliente."]}, "en": {"q": "Before the microwave, people already heated food, on the fire or in the oven. What does this tell us?", "o": ["That before the microwave people always ate cold food.", "That nobody needed the microwave.", "That the need already existed and the microwave met it in another, faster way.", "That the microwave created the need to eat hot food."]}, "ru": {"q": "До микроволновки еду уже разогревали — на огне или в духовке. О чём это говорит?", "o": ["До микроволновки люди всегда ели холодное.", "Микроволновка никому не была нужна.", "Потребность уже существовала, и микроволновка удовлетворила её по-другому, быстрее.", "Микроволновка создала потребность есть горячее."]}}, {"g": 0, "es": {"q": "¿Qué pregunta te ayuda a saber si la demanda de un producto viene de quien lo usa o de quien lo vende?", "o": ["Si desapareciera mañana, ¿qué dejaríamos de poder hacer?", "¿De qué colores se vende?", "¿Cuánto pesa y cuánto mide?", "¿En qué país se fabrica?"]}, "en": {"q": "Which question helps you find out whether the demand for a product comes from the people who use it or from the people who sell it?", "o": ["If it disappeared tomorrow, what would we no longer be able to do?", "What colours is it sold in?", "How much does it weigh and how big is it?", "Which country is it made in?"]}, "ru": {"q": "Какой вопрос помогает понять, идёт ли спрос на продукт от тех, кто им пользуется, или от тех, кто его продаёт?", "o": ["Если бы он исчез завтра, что мы перестали бы мочь делать?", "В каких цветах он продаётся?", "Сколько он весит и какого он размера?", "В какой стране его производят?"]}}, {"g": 0, "es": {"q": "Las gafas graduadas fueron durante siglos un objeto caro y raro; hoy las hay para casi cualquier bolsillo. ¿Qué frase es la mejor para el canvas?", "o": ["«Al principio solo podían tenerlas unos pocos; al abaratarse, llegaron a casi todo el mundo.»", "«Hoy hay gafas de muchos colores y formas.»", "«Las gafas son un invento muy útil para todos.»", "«Las gafas existen desde hace mucho tiempo.»"]}, "en": {"q": "For centuries, prescription glasses were an expensive and rare object; today there are glasses for almost any budget. Which sentence is best for the canvas?", "o": ["«At first only a few people could have them; as they became cheaper, they reached almost everyone.»", "«Today there are glasses in many colours and shapes.»", "«Glasses are a very useful invention for everyone.»", "«Glasses have existed for a long time.»"]}, "ru": {"q": "Очки с диоптриями веками были дорогой и редкой вещью; сегодня они есть почти на любой кошелёк. Какая фраза лучше всего подходит для канваса?", "o": ["«Сначала их могли иметь только немногие; когда они подешевели, они дошли почти до всех.»", "«Сегодня есть очки самых разных цветов и форм.»", "«Очки — очень полезное изобретение для всех.»", "«Очки существуют очень давно.»"]}}, {"g": 0, "es": {"q": "Los patines en línea se pusieron de moda, se vendieron muchísimo y luego sus ventas bajaron, aunque siguen funcionando igual. ¿Qué lo explica mejor?", "o": ["Dejaron de fabricarse las ruedas.", "Su demanda dependía sobre todo de la moda, no de una necesidad.", "Los patines se volvieron inútiles de repente.", "Sufrieron obsolescencia técnica."]}, "en": {"q": "Inline skates became fashionable, sold a huge amount and then their sales fell, although they still work just the same. What explains this best?", "o": ["Wheels stopped being made.", "Their demand depended mainly on fashion, not on a need.", "Skates suddenly became useless.", "They suffered technical obsolescence."]}, "ru": {"q": "Роликовые коньки вошли в моду, продавались огромными тиражами, а потом продажи упали, хотя коньки работают так же. Что объясняет это лучше всего?", "o": ["Перестали производить колёса.", "Спрос на них зависел в основном от моды, а не от потребности.", "Коньки вдруг стали бесполезными.", "Они подверглись техническому устареванию."]}}, {"g": 1, "es": {"q": "Una marca de gafas de sol saca un modelo con la montura de otra forma. Protegen del sol exactamente igual. ¿Qué tipo de cambio es?", "o": ["Mejora funcional.", "Mejora de proceso.", "Cambio estético.", "Un invento."]}, "en": {"q": "A sunglasses brand brings out a model with a differently shaped frame. They protect from the sun in exactly the same way. What type of change is this?", "o": ["Functional improvement.", "Process improvement.", "Aesthetic change.", "An invention."]}, "ru": {"q": "Марка солнцезащитных очков выпускает модель с оправой другой формы. От солнца они защищают точно так же. Какой это тип изменения?", "o": ["Функциональное улучшение.", "Улучшение процесса.", "Эстетическое изменение.", "Изобретение."]}}, {"g": 1, "es": {"q": "Unas zapatillas de correr nuevas pesan la mitad y amortiguan mejor el golpe de cada zancada. ¿Qué tipo de cambio es?", "o": ["Cambio estético.", "Mejora funcional.", "Obsolescencia percibida.", "Mejora de proceso."]}, "en": {"q": "Some new running shoes weigh half as much and cushion each stride better. What type of change is this?", "o": ["Aesthetic change.", "Functional improvement.", "Perceived obsolescence.", "Process improvement."]}, "ru": {"q": "Новые беговые кроссовки весят вдвое меньше и лучше смягчают удар при каждом шаге. Какой это тип изменения?", "o": ["Эстетическое изменение.", "Функциональное улучшение.", "Воспринимаемое устаревание.", "Улучшение процесса."]}}, {"g": 1, "es": {"q": "Una fábrica consigue hacer cada botella de agua con menos plástico, sin cambiar en nada cómo se usa. ¿Qué tipo de cambio es?", "o": ["Cambio estético.", "Mejora funcional.", "Un invento.", "Mejora de proceso."]}, "en": {"q": "A factory manages to make each water bottle with less plastic, without changing at all how it is used. What type of change is this?", "o": ["Aesthetic change.", "Functional improvement.", "An invention.", "Process improvement."]}, "ru": {"q": "Фабрике удаётся делать каждую бутылку для воды из меньшего количества пластика, никак не меняя то, как ею пользуются. Какой это тип изменения?", "o": ["Эстетическое изменение.", "Функциональное улучшение.", "Изобретение.", "Улучшение процесса."]}}, {"g": 1, "es": {"q": "Alguien construye en su taller un aparato que funciona, pero nunca consigue fabricarlo barato ni venderlo, y nadie llega a usarlo. ¿Qué tiene?", "o": ["Un invento que no llegó a ser innovación.", "Obsolescencia programada.", "Un cambio estético.", "Una innovación."]}, "en": {"q": "Someone builds a device in their workshop that works, but never manages to make it cheaply or sell it, and nobody ever uses it. What do they have?", "o": ["An invention that never became an innovation.", "Planned obsolescence.", "An aesthetic change.", "An innovation."]}, "ru": {"q": "Человек собирает в своей мастерской работающий прибор, но так и не может сделать его дешёвым или продать, и никто им не пользуется. Что у него есть?", "o": ["Изобретение, которое не стало инновацией.", "Запланированное устаревание.", "Эстетическое изменение.", "Инновация."]}}, {"g": 1, "es": {"q": "Las ondas del microondas ya se conocían por el radar. Alguien vio que calentaban la comida y una empresa lo convirtió en un electrodoméstico para las casas. ¿Qué paso es la innovación?", "o": ["Convertirlo en un producto que la gente compra y usa en su cocina.", "Que las ondas calentaran la comida.", "Descubrir que existían esas ondas.", "Ponerle un reloj y una luz."]}, "en": {"q": "The waves used in microwave ovens were already known from radar. Someone noticed that they heated food, and a company turned this into a home appliance. Which step is the innovation?", "o": ["Turning it into a product that people buy and use in their kitchen.", "The waves heating the food.", "Discovering that those waves existed.", "Adding a timer and a light."]}, "ru": {"q": "Волны, которые используются в микроволновке, уже были известны благодаря радару. Кто-то заметил, что они нагревают еду, и компания превратила это в бытовой прибор для дома. Какой шаг является инновацией?", "o": ["Превратить это в продукт, который люди покупают и используют на своей кухне.", "То, что волны нагревали еду.", "Открыть, что такие волны существуют.", "Добавить к прибору часы и лампочку."]}}, {"g": 1, "es": {"q": "Al pasar de la carta en papel al mensaje en el móvil, ¿qué se perdió?", "o": ["Poder hablar con gente que está lejos.", "Un objeto que se guarda y se relee años después, con la letra de quien lo escribió.", "Nada: el cambio solo trajo ventajas.", "La rapidez para comunicarse."]}, "en": {"q": "When we went from paper letters to messages on the phone, what was lost?", "o": ["Being able to talk to people far away.", "An object you keep and reread years later, in the handwriting of the person who wrote it.", "Nothing: the change only brought advantages.", "Speed of communication."]}, "ru": {"q": "Что потерялось при переходе от бумажного письма к сообщению в телефоне?", "o": ["Возможность говорить с людьми, которые далеко.", "Вещь, которую хранят и перечитывают годы спустя, написанная почерком того, кто её писал.", "Ничего: перемена принесла только преимущества.", "Скорость общения."]}}, {"g": 2, "es": {"q": "Unas zapatillas están perfectas, pero las cambias porque ya no se llevan. ¿Qué tipo de obsolescencia es?", "o": ["Programada.", "Percibida.", "Técnica.", "Funcional."]}, "en": {"q": "A pair of trainers is in perfect condition, but you replace them because they are no longer in fashion. What type of obsolescence is this?", "o": ["Planned.", "Perceived.", "Technical.", "Functional."]}, "ru": {"q": "Кроссовки в отличном состоянии, но ты их меняешь, потому что они вышли из моды. Какой это тип устаревания?", "o": ["Запланированное.", "Воспринимаемое.", "Техническое.", "Функциональное."]}}, {"g": 2, "es": {"q": "Un ratón de ordenador funciona bien, pero su conector ya no entra en los ordenadores nuevos. ¿Qué tipo de obsolescencia es?", "o": ["Técnica.", "Percibida.", "Funcional.", "Programada."]}, "en": {"q": "A computer mouse works well, but its connector no longer fits new computers. What type of obsolescence is this?", "o": ["Technical.", "Perceived.", "Functional.", "Planned."]}, "ru": {"q": "Компьютерная мышь работает хорошо, но её разъём больше не подходит к новым компьютерам. Какой это тип устаревания?", "o": ["Техническое.", "Воспринимаемое.", "Функциональное.", "Запланированное."]}}, {"g": 2, "es": {"q": "A una aspiradora se le rompe el motor y el fabricante ya no vende esa pieza. ¿Qué tipo de obsolescencia es?", "o": ["Técnica.", "Funcional.", "Percibida.", "Estética."]}, "en": {"q": "A vacuum cleaner's motor breaks and the manufacturer no longer sells that part. What type of obsolescence is this?", "o": ["Technical.", "Functional.", "Perceived.", "Aesthetic."]}, "ru": {"q": "У пылесоса сломался мотор, а производитель эту деталь больше не продаёт. Какой это тип устаревания?", "o": ["Техническое.", "Функциональное.", "Воспринимаемое.", "Эстетическое."]}}, {"g": 2, "es": {"q": "Dos móviles parecen iguales por fuera. Uno se abre con un destornillador y tiene recambios; el otro va pegado. ¿Qué frase es correcta?", "o": ["Los dos tendrán el mismo fin de vida, porque por fuera son iguales.", "Solo importa lo bien que lo trate su dueño.", "El pegado durará más porque está mejor cerrado.", "El primero tiene mejor fin de vida: se puede reparar y desmontar para reciclarlo."]}, "en": {"q": "Two phones look the same on the outside. One opens with a screwdriver and has spare parts; the other is glued shut. Which sentence is correct?", "o": ["Both will have the same end of life, because they look the same.", "Only how well its owner treats it matters.", "The glued one will last longer because it is better sealed.", "The first one has a better end of life: it can be repaired and taken apart for recycling."]}, "ru": {"q": "Два телефона снаружи выглядят одинаково. Один открывается отвёрткой, и к нему есть запчасти; другой склеен. Какая фраза верна?", "o": ["У обоих будет одинаковый конец жизненного цикла, потому что снаружи они одинаковые.", "Важно только то, насколько бережно с ним обращается владелец.", "Склеенный прослужит дольше, потому что он лучше закрыт.", "У первого лучше конец жизненного цикла: его можно отремонтировать и разобрать для переработки."]}}, {"g": 2, "es": {"q": "Un producto se estropea pronto. ¿Basta eso para decir que tiene obsolescencia programada?", "o": ["No: puede ser mal diseño o un producto muy barato; habría que demostrar que el fabricante lo hizo a propósito.", "No, porque la obsolescencia programada no existe.", "Sí, si es un aparato electrónico.", "Sí, siempre que dure menos de lo que esperábamos."]}, "en": {"q": "A product breaks down soon. Is that enough to say it has planned obsolescence?", "o": ["No: it may be bad design or a very cheap product; you would have to prove that the manufacturer did it on purpose.", "No, because planned obsolescence does not exist.", "Yes, if it is an electronic device.", "Yes, whenever it lasts less than we expected."]}, "ru": {"q": "Продукт быстро ломается. Достаточно ли этого, чтобы сказать, что у него запланированное устаревание?", "o": ["Нет: это может быть плохая конструкция или очень дешёвый продукт; нужно доказать, что производитель сделал это специально.", "Нет, потому что запланированного устаревания не существует.", "Да, если это электронный прибор.", "Да, если он служит меньше, чем мы ожидали."]}}, {"g": 2, "es": {"q": "Una empresa recoge sus botellas usadas y, con ese mismo plástico, fabrica botellas nuevas. ¿Cómo se llama ese recorrido?", "o": ["Obsolescencia funcional.", "Distribución.", "De la cuna a la cuna.", "De la cuna a la tumba."]}, "en": {"q": "A company collects its used bottles and makes new bottles from that same plastic. What is this journey called?", "o": ["Functional obsolescence.", "Distribution.", "Cradle to cradle.", "Cradle to grave."]}, "ru": {"q": "Компания собирает свои использованные бутылки и из того же пластика делает новые бутылки. Как называется такой путь?", "o": ["Функциональное устаревание.", "Распределение (доставка).", "«От колыбели до колыбели».", "«От колыбели до могилы»."]}}, {"g": 3, "es": {"q": "¿Cuál es el orden correcto de las fases del ciclo de vida?", "o": ["Extracción, distribución, producción, fin de vida, uso.", "Uso, producción, extracción, distribución, fin de vida.", "Extracción, producción, distribución, uso, fin de vida.", "Producción, extracción, uso, distribución, fin de vida."]}, "en": {"q": "What is the correct order of the stages of the life cycle?", "o": ["Extraction, distribution, production, end of life, use.", "Use, production, extraction, distribution, end of life.", "Extraction, production, distribution, use, end of life.", "Production, extraction, use, distribution, end of life."]}, "ru": {"q": "Какой правильный порядок этапов жизненного цикла?", "o": ["Добыча, распределение, производство, конец жизненного цикла, использование.", "Использование, производство, добыча, распределение, конец жизненного цикла.", "Добыча, производство, распределение, использование, конец жизненного цикла.", "Производство, добыча, использование, распределение, конец жизненного цикла."]}}, {"g": 3, "es": {"q": "Un portátil gasta poca electricidad al usarlo, pero fabricarlo exige minerales de muchos países y mucha energía. ¿Qué reduce más su impacto?", "o": ["Usarlo muchos años antes de cambiarlo.", "Apagar la pantalla cuando no se usa.", "Cargarlo solo por la noche.", "Cambiarlo cada año por uno que gaste menos."]}, "en": {"q": "A laptop uses little electricity while it is being used, but making it requires minerals from many countries and a lot of energy. What reduces its impact the most?", "o": ["Using it for many years before replacing it.", "Turning the screen off when it is not in use.", "Charging it only at night.", "Replacing it every year with one that uses less."]}, "ru": {"q": "Ноутбук потребляет мало электричества при работе, но для его производства нужны минералы из многих стран и много энергии. Что сильнее всего уменьшает его воздействие?", "o": ["Пользоваться им много лет, прежде чем заменить.", "Выключать экран, когда им не пользуются.", "Заряжать его только ночью.", "Каждый год менять его на модель, которая потребляет меньше."]}}, {"g": 3, "es": {"q": "Unos zapatos baratos duran un año y otros más caros duran cuatro. ¿Cómo se compara bien su impacto?", "o": ["Solo por el precio.", "Cuatro años de zapatos: cuatro pares baratos frente a un par caro.", "Un par con otro par.", "Por el peso de cada par."]}, "en": {"q": "Some cheap shoes last one year and some more expensive ones last four. How do you compare their impact properly?", "o": ["Only by price.", "Four years of shoes: four cheap pairs against one expensive pair.", "One pair with the other pair.", "By the weight of each pair."]}, "ru": {"q": "Дешёвая обувь служит один год, а более дорогая — четыре. Как правильно сравнить их воздействие?", "o": ["Только по цене.", "Четыре года обуви: четыре дешёвые пары против одной дорогой.", "Одну пару с другой парой.", "По весу каждой пары."]}}, {"g": 3, "es": {"q": "Un parque solar no contamina y da beneficios, pero se construyó echando a varias familias de sus tierras sin compensarlas. ¿Qué parte del desarrollo sostenible falla?", "o": ["La social.", "Ninguna.", "La económica.", "La ambiental."]}, "en": {"q": "A solar farm does not pollute and makes a profit, but it was built by forcing several families off their land without compensation. Which part of sustainable development fails?", "o": ["The social part.", "None.", "The economic part.", "The environmental part."]}, "ru": {"q": "Солнечная электростанция не загрязняет и приносит прибыль, но её построили, выгнав несколько семей с их земли без компенсации. Какая часть устойчивого развития не выполняется?", "o": ["Социальная.", "Никакая.", "Экономическая.", "Экологическая."]}}, {"g": 3, "es": {"q": "Un coche eléctrico no echa humo por la calle. ¿Qué hay que preguntar para saber si contamina poco?", "o": ["De qué color es.", "De qué fuente sale la electricidad con la que se carga.", "Cuántas puertas tiene.", "A qué velocidad máxima llega."]}, "en": {"q": "An electric car gives off no smoke in the street. What do you need to ask to know whether it pollutes little?", "o": ["What colour it is.", "What source the electricity it is charged with comes from.", "How many doors it has.", "What its top speed is."]}, "ru": {"q": "Электромобиль не выпускает дым на улице. Что нужно спросить, чтобы узнать, мало ли он загрязняет?", "o": ["Какого он цвета.", "Из какого источника получают электричество, которым его заряжают.", "Сколько у него дверей.", "Какая у него максимальная скорость."]}}, {"g": 3, "es": {"q": "¿Cuál de estas mesas es más sostenible?", "o": ["Una de plástico y metal pegados, muy barata.", "Una de madera de un bosque gestionado, atornillada y que se puede reparar.", "Una con un barniz más brillante.", "Una que se cambia cada año por un modelo más moderno."]}, "en": {"q": "Which of these tables is more sustainable?", "o": ["One made of plastic and metal glued together, very cheap.", "One made of wood from a managed forest, screwed together and repairable.", "One with a shinier varnish.", "One that is replaced every year by a more modern model."]}, "ru": {"q": "Какой из этих столов более устойчивый?", "o": ["Из склеенных пластика и металла, очень дешёвый.", "Деревянный, из леса с ответственным лесопользованием, на винтах, который можно отремонтировать.", "С более блестящим лаком.", "Тот, который каждый год меняют на более современную модель."]}}, {"g": 3, "es": {"q": "La web para pedir cita médica solo funciona con una app del móvil. ¿Quién se queda fuera?", "o": ["Solo los niños pequeños.", "Quien tiene ordenador en casa.", "Nadie: hoy todo el mundo tiene móvil.", "Quien no tiene móvil inteligente o no sabe usar apps, como muchas personas mayores."]}, "en": {"q": "The website for booking a doctor's appointment only works with a phone app. Who is left out?", "o": ["Only young children.", "People who have a computer at home.", "Nobody: everyone has a phone today.", "People who do not have a smartphone or do not know how to use apps, like many older people."]}, "ru": {"q": "Сайт для записи к врачу работает только через приложение в телефоне. Кто остаётся за бортом?", "o": ["Только маленькие дети.", "Те, у кого дома есть компьютер.", "Никто: сегодня у всех есть телефон.", "Те, у кого нет смартфона или кто не умеет пользоваться приложениями, например многие пожилые люди."]}}, {"g": 3, "es": {"q": "¿Cuál es un ejemplo de algo pensado para unos pocos que acaba ayudando a todos?", "o": ["Una edición limitada de unas zapatillas.", "Un coche de carreras.", "El aviso por voz de la próxima parada en el autobús: ayuda a las personas ciegas y también a quien va distraído o no conoce la ciudad.", "Un perfume de lujo."]}, "en": {"q": "Which is an example of something designed for a few that ends up helping everyone?", "o": ["A limited edition of a pair of trainers.", "A racing car.", "The spoken announcement of the next stop on the bus: it helps blind people and also anyone who is distracted or does not know the city.", "A luxury perfume."]}, "ru": {"q": "Какой пример показывает, что сделанное для немногих в итоге помогает всем?", "o": ["Ограниченная серия кроссовок.", "Гоночный автомобиль.", "Голосовое объявление следующей остановки в автобусе: оно помогает незрячим людям, а также тем, кто отвлёкся или не знает города.", "Дорогие духи."]}}, {"g": 3, "es": {"q": "Un abrebotellas necesita mucha fuerza en la muñeca. ¿Qué cambio lo hace más accesible?", "o": ["Un color más llamativo.", "Hacerlo más fino y ligero.", "Venderlo más caro.", "Un mango más largo y grueso, que haga más palanca."]}, "en": {"q": "A bottle opener needs a lot of strength in the wrist. Which change makes it more accessible?", "o": ["A brighter colour.", "Making it thinner and lighter.", "Selling it at a higher price.", "A longer, thicker handle that gives more leverage."]}, "ru": {"q": "Для открывалки для бутылок нужна большая сила запястья. Какое изменение делает её более доступной?", "o": ["Более яркий цвет.", "Сделать её тоньше и легче.", "Продавать её дороже.", "Более длинная и толстая ручка, которая даёт больше рычага."]}}, {"g": 3, "es": {"q": "¿Cuándo hay que pensar en la accesibilidad de un producto?", "o": ["Desde el primer boceto.", "Cuando alguien se queja.", "Al final, si sobra dinero.", "Solo si una ley lo obliga."]}, "en": {"q": "When should you think about the accessibility of a product?", "o": ["From the very first sketch.", "When someone complains.", "At the end, if there is money left over.", "Only if a law requires it."]}, "ru": {"q": "Когда нужно думать о доступности продукта?", "o": ["С самого первого эскиза.", "Когда кто-то пожалуется.", "В конце, если останутся деньги.", "Только если этого требует закон."]}}, {"g": 3, "es": {"q": "Unas gafas que leen en voz alta los textos para personas ciegas cuestan varios miles de euros. ¿Qué escribirías en el campo de accesibilidad?", "o": ["Que su diseño ayuda mucho, pero su precio deja fuera a la mayoría de quienes las necesitan.", "Que solo importa el diseño.", "Que no son accesibles porque son tecnología.", "Que son totalmente accesibles."]}, "en": {"q": "Some glasses that read texts aloud for blind people cost several thousand euros. What would you write in the accessibility field?", "o": ["That their design helps a lot, but their price leaves out most of the people who need them.", "That only the design matters.", "That they are not accessible because they are technology.", "That they are completely accessible."]}, "ru": {"q": "Очки, которые читают вслух тексты для незрячих людей, стоят несколько тысяч евро. Что бы ты написал(а) в поле доступности?", "o": ["Что их дизайн очень помогает, но цена исключает большинство тех, кому они нужны.", "Что важен только дизайн.", "Что они недоступны, потому что это технология.", "Что они полностью доступны."]}}, {"g": 4, "es": {"q": "¿Qué le falta a esta propuesta: «Mejoro la batería del patinete para que dure más»?", "o": ["Nada, está completa.", "Poner la fecha en que se inventó.", "Decir de qué color será el patinete.", "Decir a costa de qué y por qué compensa."]}, "en": {"q": "What is missing from this proposal: «I improve the scooter's battery so that it lasts longer»?", "o": ["Nothing, it is complete.", "Giving the date it was invented.", "Saying what colour the scooter will be.", "Saying at what cost and why it is worth it."]}, "ru": {"q": "Чего не хватает этому предложению: «Улучшаю аккумулятор самоката, чтобы он работал дольше»?", "o": ["Ничего, оно полное.", "Указать дату, когда его изобрели.", "Сказать, какого цвета будет самокат.", "Сказать, ценой чего это достигается и почему это оправдано."]}}, {"g": 4, "es": {"q": "¿Qué propuesta mejora la sostenibilidad de una impresora doméstica?", "o": ["Una carcasa de otro color.", "Que sea más pequeña.", "Que imprima más rápido.", "Cartuchos que se pueden rellenar, a costa de que recargarlos sea algo más lento."]}, "en": {"q": "Which proposal improves the sustainability of a home printer?", "o": ["A casing in another colour.", "Making it smaller.", "Making it print faster.", "Cartridges that can be refilled, at the cost of refilling taking a bit longer."]}, "ru": {"q": "Какое предложение улучшает устойчивость домашнего принтера?", "o": ["Корпус другого цвета.", "Чтобы он был меньше.", "Чтобы он печатал быстрее.", "Картриджи, которые можно перезаправлять, ценой того, что заправка займёт чуть больше времени."]}}, {"g": 4, "es": {"q": "Una propuesta dice: «Hago el móvil más fino, a costa de que la batería vaya pegada». ¿Mejora su sostenibilidad?", "o": ["Sí, porque gasta menos material.", "Sí, porque es más moderno.", "No: empeora la reparación y acorta su vida; lo que gana es sobre todo estético.", "No importa: la batería no tiene que ver con la sostenibilidad."]}, "en": {"q": "A proposal says: «I make the phone thinner, at the cost of the battery being glued in». Does it improve its sustainability?", "o": ["Yes, because it uses less material.", "Yes, because it is more modern.", "No: it makes repair harder and shortens its life; what it gains is mainly aesthetic.", "It does not matter: the battery has nothing to do with sustainability."]}, "ru": {"q": "В предложении сказано: «Делаю телефон тоньше, ценой того, что аккумулятор будет приклеен». Улучшает ли это его устойчивость?", "o": ["Да, потому что на него уходит меньше материала.", "Да, потому что он более современный.", "Нет: ремонт становится труднее, а срок службы короче; выигрыш в основном эстетический.", "Неважно: аккумулятор не связан с устойчивостью."]}}, {"g": 4, "es": {"q": "¿Por qué hay que decir siempre qué se pierde con una mejora?", "o": ["Porque así el canvas queda más lleno.", "Porque casi ningún cambio mejora todo a la vez, y saber qué se pierde es lo que hace técnico el análisis.", "Porque las mejoras siempre empeoran el producto.", "No hace falta decirlo."]}, "en": {"q": "Why should you always say what is lost with an improvement?", "o": ["Because that way the canvas looks fuller.", "Because almost no change improves everything at once, and knowing what is lost is what makes the analysis technical.", "Because improvements always make the product worse.", "There is no need to say it."]}, "ru": {"q": "Почему всегда нужно говорить, что теряется при улучшении?", "o": ["Потому что так канвас выглядит заполненнее.", "Потому что почти никакое изменение не улучшает всё сразу, и понимание того, что теряется, делает анализ техническим.", "Потому что улучшения всегда ухудшают продукт.", "Говорить это не нужно."]}}, {"g": 1, "es": {"q": "La maleta con ruedas es un ejemplo de…", "o": ["un cambio estético.", "una innovación que junta dos cosas que ya existían.", "un invento completamente nuevo.", "obsolescencia programada."]}, "en": {"q": "The suitcase with wheels is an example of…", "o": ["an aesthetic change.", "an innovation that combines two things that already existed.", "a completely new invention.", "planned obsolescence."]}, "ru": {"q": "Чемодан на колёсиках — это пример…", "o": ["эстетического изменения.", "инновации, которая соединяет две уже существовавшие вещи.", "совершенно нового изобретения.", "запланированного устаревания."]}}, {"g": 3, "es": {"q": "¿En qué momento se decide sobre todo si un producto se podrá reciclar?", "o": ["Al diseñarlo, al elegir los materiales y cómo se unen.", "Al tirarlo, eligiendo bien el contenedor.", "Al transportarlo.", "Al usarlo, según lo bien que se cuide."]}, "en": {"q": "When is it mainly decided whether a product can be recycled?", "o": ["When it is designed, by choosing the materials and how they are joined.", "When you throw it away, by choosing the right bin.", "When it is transported.", "When it is used, depending on how well it is looked after."]}, "ru": {"q": "Когда в основном решается, можно ли будет переработать продукт?", "o": ["При проектировании, когда выбирают материалы и способ их соединения.", "Когда его выбрасывают, если правильно выбрать контейнер.", "Когда его перевозят.", "Когда им пользуются, в зависимости от того, насколько бережно с ним обращаются."]}}], REPARTO = [[0, 3], [1, 4], [2, 4], [3, 7], [4, 2]];
+var K = "mmstecno-4eso-tec-sda02-test-v" + VERSION, LETRAS = "ABCD";
+var TX = {
+ es: { materia:"Tecnología · 4.º ESO · SdA 2", titulo:"Test: la evolución de un producto",
+  inicioT:"Antes de empezar",
+  inicio1:"Son 20 preguntas con cuatro opciones y solo una es correcta. A cada persona le tocan preguntas distintas.",
+  inicio2:"Puedes ir hacia delante y hacia atrás y dejar preguntas en blanco. Las que falles no restan. Al terminar te saldrá un código que tienes que pegar en la tarea de Classroom en ese mismo momento. Para empezar necesitas el código que el profesor proyecta en clase.",
+  inicio3:"Si se cierra la página no pierdes nada: al volver a abrirla sigues donde estabas.",
+  clase:"Tu clase", nombre:"Tu nombre y las iniciales de tus apellidos",
+  ejemplo:"Con un punto detrás de cada inicial. Ejemplo: si te llamas Lucía Pérez García, escribe Lucía P.G.",
+  inicioCod:"Código de inicio", inicioAyuda:"Lo proyecta el profesor en clase.", empezar:"Empezar el test",
+  errClase:"Elige tu clase: 4.º D o 4.º E.",
+  errNombre:"Escribe tu nombre y las iniciales de tus apellidos con un punto detrás de cada una, como en el ejemplo: Lucía P.G.",
+  errLatin:"Escribe tu nombre con letras latinas, como en la lista de clase. Ejemplo: Lucía P.G.",
+  errInicio:"Ese código de inicio no es correcto. Cópialo tal como aparece en la pantalla de clase.",
+  confirmar:function(nom, cl){ return "Vas a hacer el test como " + nom + ", de " + cl + ". ¿Es correcto?"; },
+  si:"Sí, empezar", cancelar:"Cancelar",
+  pregunta:function(k, n){ return "Pregunta " + k + " de " + n; }, leer:"🔊 Leer",
+  anterior:"← Anterior", siguiente:"Siguiente →", irRevisar:"Revisar y entregar",
+  revisarT:"Revisa antes de entregar",
+  resumen:function(c, b){ return "Has contestado " + c + " de 20." + (b ? " Te quedan " + b + " en blanco: puedes pulsar su número para ir a ellas." : " No te queda ninguna en blanco."); },
+  revisar2:"Cuando entregues ya no podrás cambiar las respuestas.", volver:"← Volver a las preguntas", entregar:"Entregar",
+  confirmarEntrega:function(b){ return (b ? "Te quedan " + b + " preguntas en blanco. " : "") + "¿Entregas el test? Después no podrás cambiar nada."; },
+  siEntregar:"Sí, entregar",
+  finalT:"Test entregado. Este es tu código", quien:function(nom, cl, h){ return nom + " · " + cl + " · " + h; },
+  copiar:"Copiar el código", copiado:"Copiado. Ahora pégalo en la tarea de Classroom.",
+  final1:"Pega este código ahora mismo en la tarea de Classroom, sin cambiar nada. Si no puedes copiarlo, escríbelo con cuidado o enséñaselo al profesor.",
+  final2:"Tu nota la verás después, cuando el profesor corrija. Si cierras la página, al abrirla otra vez volverá a salir este mismo código.",
+  otro:"Otro alumno va a usar este dispositivo",
+  confirmarOtro:"Esto borra este test del dispositivo para que otra persona haga el suyo. Hazlo solo si el profesor te lo dice y si tu código ya está en Classroom.",
+  siOtro:"Borrar y empezar otro" },
+ en: { materia:"Technology · Year 10 (4.º ESO) · SdA 2", titulo:"Test: the evolution of a product",
+  inicioT:"Before you start",
+  inicio1:"There are 20 questions with four options and only one is correct. Everyone gets different questions.",
+  inicio2:"You can go forwards and backwards and leave questions blank. Wrong answers do not take marks away. At the end you will get a code that you must paste into the Classroom assignment straight away. To start you need the code your teacher shows in class.",
+  inicio3:"If the page closes you lose nothing: when you open it again you continue where you were.",
+  clase:"Your class", nombre:"Your first name and the initials of your surnames",
+  ejemplo:"With a full stop after each initial. Example: if your name is Lucía Pérez García, write Lucía P.G.",
+  inicioCod:"Start code", inicioAyuda:"Your teacher shows it on the screen in class.", empezar:"Start the test",
+  errClase:"Choose your class: 4.º D or 4.º E.",
+  errNombre:"Write your first name and the initials of your surnames with a full stop after each one, as in the example: Lucía P.G.",
+  errLatin:"Write your name in Latin letters, as on the class list. Example: Lucía P.G.",
+  errInicio:"That start code is not right. Copy it exactly as it appears on the screen in class.",
+  confirmar:function(nom, cl){ return "You are going to take the test as " + nom + ", " + cl + ". Is that right?"; },
+  si:"Yes, start", cancelar:"Cancel",
+  pregunta:function(k, n){ return "Question " + k + " of " + n; }, leer:"🔊 Read",
+  anterior:"← Previous", siguiente:"Next →", irRevisar:"Check and hand in",
+  revisarT:"Check before handing in",
+  resumen:function(c, b){ return "You have answered " + c + " of 20." + (b ? " " + b + " are still blank: tap their number to go to them." : " None are blank."); },
+  revisar2:"Once you hand in, you cannot change your answers.", volver:"← Back to the questions", entregar:"Hand in",
+  confirmarEntrega:function(b){ return (b ? b + " questions are still blank. " : "") + "Hand in the test? You will not be able to change anything afterwards."; },
+  siEntregar:"Yes, hand in",
+  finalT:"Test handed in. This is your code", quien:function(nom, cl, h){ return nom + " · " + cl + " · " + h; },
+  copiar:"Copy the code", copiado:"Copied. Now paste it into the Classroom assignment.",
+  final1:"Paste this code into the Classroom assignment right now, without changing anything. If you cannot copy it, write it carefully or show it to your teacher.",
+  final2:"You will see your mark later, when your teacher marks it. If you close the page, the same code will appear when you open it again.",
+  otro:"Another student is going to use this device",
+  confirmarOtro:"This deletes this test from the device so that someone else can take theirs. Only do it if your teacher tells you to and your code is already in Classroom.",
+  siOtro:"Delete and start another" },
+ ru: { materia:"Технология · 4.º ESO · SdA 2", titulo:"Тест: эволюция продукта",
+  inicioT:"Перед началом",
+  inicio1:"В тесте 20 вопросов с четырьмя вариантами ответа, и только один из них правильный. У каждого свои вопросы.",
+  inicio2:"Можно переходить вперёд и назад и оставлять вопросы без ответа. За неправильные ответы баллы не снимаются. В конце ты получишь код, который нужно сразу же вставить в задание в Classroom. Чтобы начать, нужен код, который учитель показывает в классе.",
+  inicio3:"Если страница закроется, ничего не потеряется: когда откроешь её снова, продолжишь с того же места.",
+  clase:"Твой класс", nombre:"Твоё имя и первые буквы фамилий",
+  ejemplo:"Латинскими буквами, как в списке класса, с точкой после каждой буквы. Пример: если тебя зовут Lucía Pérez García, напиши Lucía P.G.",
+  inicioCod:"Код для начала", inicioAyuda:"Учитель показывает его на экране в классе.", empezar:"Начать тест",
+  errClase:"Выбери свой класс: 4.º D или 4.º E.",
+  errNombre:"Напиши имя и первые буквы фамилий с точкой после каждой, как в примере: Lucía P.G.",
+  errLatin:"Напиши имя латинскими буквами, как в списке класса. Пример: Lucía P.G.",
+  errInicio:"Этот код неверный. Перепиши его точно так, как он показан на экране в классе.",
+  confirmar:function(nom, cl){ return "Ты проходишь тест как " + nom + ", класс " + cl + ". Всё верно?"; },
+  si:"Да, начать", cancelar:"Отмена",
+  pregunta:function(k, n){ return "Вопрос " + k + " из " + n; }, leer:"🔊 Прочитать",
+  anterior:"← Назад", siguiente:"Дальше →", irRevisar:"Проверить и сдать",
+  revisarT:"Проверь перед тем, как сдать",
+  resumen:function(c, b){ return "Ты ответил(а) на " + c + " из 20." + (b ? " Без ответа: " + b + ". Нажми на номер, чтобы перейти к вопросу." : " Все вопросы с ответом."); },
+  revisar2:"После сдачи ответы изменить нельзя.", volver:"← Вернуться к вопросам", entregar:"Сдать",
+  confirmarEntrega:function(b){ return (b ? "Без ответа осталось вопросов: " + b + ". " : "") + "Сдать тест? Потом ничего нельзя будет изменить."; },
+  siEntregar:"Да, сдать",
+  finalT:"Тест сдан. Вот твой код", quien:function(nom, cl, h){ return nom + " · " + cl + " · " + h; },
+  copiar:"Скопировать код", copiado:"Скопировано. Теперь вставь его в задание в Classroom.",
+  final1:"Сразу вставь этот код в задание в Classroom, ничего не меняя. Если не получается скопировать, аккуратно перепиши его или покажи учителю.",
+  final2:"Оценку ты узнаешь позже, когда учитель проверит тест. Если закроешь страницу, при следующем открытии появится этот же код.",
+  otro:"Этим устройством будет пользоваться другой ученик",
+  confirmarOtro:"Это удалит тест с устройства, чтобы другой человек мог пройти свой. Делай это только если учитель скажет и если твой код уже в Classroom.",
+  siOtro:"Удалить и начать новый" }
+};
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+var S = null, SEL = null;
+function cargar(){ try{ var t = localStorage.getItem(K); if (t) S = JSON.parse(t); }catch(e){ S = null; }
+  if (!S) S = {lang:"es", grande:false};
+  if (S.semilla != null) SEL = NUCLEO.sorteo(BANCO, REPARTO, S.semilla); }
+function guardar(){ try{ localStorage.setItem(K, JSON.stringify(S)); }catch(e){} }
+function T(k){ return TX[S.lang][k]; }
+
+function textos(){
+  document.documentElement.lang = S.lang;
+  [].forEach.call(document.querySelectorAll("[data-t]"), function(e){ var v = T(e.dataset.t); if (typeof v === "string") e.textContent = v; });
+  $("bEs").classList.toggle("on", S.lang === "es"); $("bEn").classList.toggle("on", S.lang === "en"); $("bRu").classList.toggle("on", S.lang === "ru");
+  $("bGrande").classList.toggle("on", !!S.grande); document.body.classList.toggle("grande", !!S.grande);
+}
+function vista(v){ ["vInicio","vPregunta","vRevision","vFinal"].forEach(function(x){ $(x).hidden = x !== v; }); window.scrollTo(0, 0); }
+function pinta(){
+  textos();
+  if (S.fin) return pintaFinal();
+  if (S.semilla == null) return vista("vInicio");
+  if (S.pos >= NUCLEO.N) return pintaRevision();
+  pintaPregunta();
+}
+
+function dialogo(texto, si, alSi){
+  var d = $("dlg"); $("dlgTexto").textContent = texto; $("dlgSi").textContent = si;
+  $("dlgSi").onclick = function(){ d.close(); alSi(); }; $("dlgNo").onclick = function(){ d.close(); };
+  if (d.showModal) d.showModal(); else if (window.confirm(texto)) alSi();
+}
+
+// ---- inicio
+var CLASES = ["4.º D", "4.º E"], claseSel = null;
+/* «lucía p. g» → «Lucía P.G.»; null si no lleva nombre + 1 a 3 iniciales */
+function leeNombre(t){
+  t = String(t).trim().replace(/\s+/g, " ");
+  var m = /^(\p{L}[\p{L}'’-]*(?:\s\p{L}[\p{L}'’-]*)*)\s((?:\p{L}\s?\.\s?){0,2}\p{L}\s?\.?)$/u.exec(t);
+  if (!m) return null;
+  var nom = m[1].split(" ").map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  return nom + " " + m[2].replace(/[\s.]/g, "").toUpperCase().split("").join(".") + ".";
+}
+$("iClase").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-c]"); if (!b) return; claseSel = +b.dataset.c;
+  [].forEach.call(this.children, function(x){ x.classList.toggle("on", x === b); });
+});
+$("bEmpezar").onclick = function(){
+  var nom = leeNombre($("iNombre").value), ini = NUCLEO.inicioAValor($("iInicio").value);
+  if (claseSel == null){ $("eInicio").textContent = T("errClase"); return; }
+  if (!nom){ $("eInicio").textContent = T("errNombre"); $("iNombre").focus(); return; }
+  if (NUCLEO.normalizaNombre(nom).length < nom.replace(/[^\p{L}]/gu, "").length){ $("eInicio").textContent = T("errLatin"); $("iNombre").focus(); return; }   // cirílico u otras letras: la lista va en latinas
+  if (ini == null){ $("eInicio").textContent = T("errInicio"); $("iInicio").focus(); return; }
+  $("eInicio").textContent = ""; $("iNombre").value = nom;
+  dialogo(T("confirmar")(nom, CLASES[claseSel]), T("si"), function(){
+    var sem; try{ sem = crypto.getRandomValues(new Uint16Array(1))[0]; }catch(e){ sem = Math.floor(Math.random() * 65536); }
+    S.clase = claseSel; S.nombre = nom; S.inicio = ini; S.semilla = sem; S.pos = 0; S.r = []; for (var i = 0; i < NUCLEO.N; i++) S.r.push(4);
+    SEL = NUCLEO.sorteo(BANCO, REPARTO, sem); guardar(); pinta();
+  });
+};
+
+// ---- preguntas
+function contestadas(){ return S.r.filter(function(x){ return x !== 4; }).length; }
+function puntos(cont, actual){
+  var h = "";
+  for (var k = 0; k < NUCLEO.N; k++) h += '<button type="button" data-k="' + k + '" class="' + (S.r[k] !== 4 ? "hecha" : "") + (k === actual ? " aqui" : "") + '">' + (k + 1) + '</button>';
+  cont.innerHTML = h;
+}
+function pintaPregunta(){
+  vista("vPregunta");
+  var k = S.pos, s = SEL[k], q = BANCO[s.i][S.lang];
+  $("qNum").textContent = T("pregunta")(k + 1, NUCLEO.N);
+  $("qBarra").style.width = (100 * contestadas() / NUCLEO.N) + "%";
+  $("qTexto").textContent = q.q;
+  var h = "";
+  s.p.forEach(function(g, j){
+    h += '<button type="button" class="op' + (S.r[k] === g ? " on" : "") + '" data-g="' + g + '" aria-pressed="' + (S.r[k] === g) + '"><span class="l">' + LETRAS[j] + '</span><span>' + esc(q.o[g]) + '</span></button>';
+  });
+  $("qOps").innerHTML = h;
+  $("bAnt").disabled = k === 0;
+  $("bSig").textContent = k === NUCLEO.N - 1 ? T("irRevisar") : T("siguiente");
+  puntos($("qPuntos"), k);
+}
+$("qOps").addEventListener("click", function(e){
+  var b = e.target.closest(".op"); if (!b) return;
+  var g = +b.dataset.g; S.r[S.pos] = S.r[S.pos] === g ? 4 : g;      // pulsar otra vez la misma la deja en blanco
+  guardar(); pintaPregunta();
+});
+$("bAnt").onclick = function(){ if (S.pos > 0){ S.pos--; guardar(); pinta(); } };
+$("bSig").onclick = function(){ S.pos++; guardar(); pinta(); };
+function salta(e){ var b = e.target.closest("button[data-k]"); if (!b) return; S.pos = +b.dataset.k; guardar(); pinta(); }
+$("qPuntos").addEventListener("click", salta); $("rPuntos").addEventListener("click", salta);
+$("bLeer").onclick = function(){
+  if (!window.speechSynthesis) return;
+  var s = SEL[S.pos], q = BANCO[s.i][S.lang], t = q.q + ". ";
+  s.p.forEach(function(g, j){ t += LETRAS[j] + ". " + q.o[g] + ". "; });
+  speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = {es: "es-ES", en: "en-GB", ru: "ru-RU"}[S.lang]; speechSynthesis.speak(u);
+};
+
+// ---- revisión y entrega
+function pintaRevision(){
+  vista("vRevision"); var c = contestadas();
+  $("rResumen").textContent = T("resumen")(c, NUCLEO.N - c);
+  puntos($("rPuntos"), -1);
+}
+$("bVolver").onclick = function(){ S.pos = NUCLEO.N - 1; guardar(); pinta(); };
+$("bEntregar").onclick = function(){
+  dialogo(T("confirmarEntrega")(NUCLEO.N - contestadas()), T("siEntregar"), function(){
+    var d = new Date(), z = function(x){ return (x < 10 ? "0" : "") + x; };
+    S.fin = { codigo: NUCLEO.codificar({v: VERSION, clase: S.clase, huella: NUCLEO.huella(S.nombre), inicio: S.inicio, semilla: S.semilla, dia: NUCLEO.diaDelAnyo(d), min: d.getHours() * 60 + d.getMinutes(), r: S.r}),
+              hora: z(d.getDate()) + "/" + z(d.getMonth() + 1) + " " + z(d.getHours()) + ":" + z(d.getMinutes()) };
+    guardar(); pinta();
+  });
+};
+
+// ---- código final
+function pintaFinal(){
+  vista("vFinal");
+  $("fQuien").textContent = T("quien")(S.nombre, CLASES[S.clase], S.fin.hora);
+  $("fCodigo").innerHTML = S.fin.codigo.split("-").map(function(g, i, v){ return "<span>" + g + (i < v.length - 1 ? "-" : "") + "</span>"; }).join("");   // se parte entre grupos, nunca dentro
+}
+$("bCopiar").onclick = function(){
+  var t = S.fin.codigo;
+  function hecho(){ $("fCopiado").hidden = false; }
+  function planB(){ var r = document.createRange(); r.selectNodeContents($("fCodigo")); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    try{ if (document.execCommand("copy")) hecho(); }catch(e){} }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(hecho, planB); else planB();
+};
+$("bOtro").onclick = function(){
+  dialogo(T("confirmarOtro"), T("siOtro"), function(){
+    var l = S.lang, g = S.grande; S = {lang: l, grande: g}; SEL = null; guardar();
+    $("iNombre").value = ""; $("iInicio").value = ""; claseSel = null; [].forEach.call($("iClase").children, function(x){ x.classList.remove("on"); }); $("fCopiado").hidden = true; pinta();
+  });
+};
+
+// ---- ajustes
+$("bEs").onclick = function(){ S.lang = "es"; guardar(); pinta(); };
+$("bEn").onclick = function(){ S.lang = "en"; guardar(); pinta(); };
+$("bRu").onclick = function(){ S.lang = "ru"; guardar(); pinta(); };
+$("bGrande").onclick = function(){ S.grande = !S.grande; guardar(); pinta(); };
+
+cargar(); pinta();
+window.__test = {estado: function(){ return S; }, sel: function(){ return SEL; },
+               sorteo: function(sem){ return NUCLEO.sorteo(BANCO, REPARTO, sem); }};   // para probar-test-online.py
+})();
+</script>
+</body>
+</html>
